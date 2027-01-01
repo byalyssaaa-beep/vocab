@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學測文意選填練習</title>
+<meta name="claude:search" content="給台灣高中生的學測英文文意選填練習頁，共 14 回，分基礎與學測難度，其中 3 回專考高頻單字，每回一篇短文、10 個空格、10 個選項。點空格再點單字作答，交卷後逐格看中文解析，答錯的字會進錯字本，成績可截圖或複製。黑膠唱片主視覺，淺藍底配深藍色。Word-bank cloze quiz for the Taiwan GSAT English exam.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#b5d8f3,#0e1f33);--ink:light-dark(#0d1a2b,#e4f0fb);--soft:light-dark(#33506e,#a5c3de);
+--card:light-dark(#fff,#1a3350);--line:light-dark(#7fadd0,#36587a);--main:light-dark(#1749a8,#8dbdff);--onmain:light-dark(#fff,#0e1f33);
+--ok:light-dark(#0b6b52,#7be0bd);--bad:light-dark(#b8152a,#ff8a97);--label:#1d57c4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:23px;padding:8px 20px;background:var(--card);font-weight:700;cursor:pointer}
+button.main{background:var(--main);color:var(--onmain)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:760px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-top:20px}
+header p{margin:0;font-weight:800;font-size:15px}
+h1{margin:2px 0 12px;font-size:clamp(32px,8.5vw,46px);line-height:1.1;font-weight:900}
+select{appearance:none;width:100%;min-height:50px;font-weight:700;border:2px solid var(--ink);border-radius:14px;padding:8px 44px 8px 14px;background:var(--card) linear-gradient(45deg,#0000 50%,currentColor 50%) right 24px center/7px 7px no-repeat;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(-45deg,#0000 50%,currentColor 50%);background-position:right 24px center,right 17px center}
+select option,select optgroup{background:Canvas;color:CanvasText}
+nav{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);margin-top:8px}
+nav button{background:none;border-radius:0;color:var(--soft)}
+nav button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -5px var(--main)}
+</style>
+<header class="wrap">
+<p>NOTE FOR NOTE</p>
+<h1>學測文意選填</h1>
+<select id="unit" aria-label="選擇回次"></select>
+<nav id="modes" aria-label="練習方式"></nav>
+</header>
+<style>
+#stage{padding-block:18px 28px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.top h2{margin:0;font-size:24px;line-height:1.25;font-weight:800}.top p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.disc{position:relative;flex:none;width:112px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--main) var(--p),var(--line) 0)}
+.disc i{position:absolute;inset:5px;border-radius:50%;transition:transform .5s;background:conic-gradient(from 20deg,#fff0 0 8%,#ffffff2e 13%,#fff0 19% 55%,#ffffff22 62%,#fff0 69%),repeating-radial-gradient(circle,#0c1016 0 3px,#1f2833 3px 4px)}
+.disc span{position:relative;width:56%;aspect-ratio:1;border-radius:50%;background:var(--label);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.disc.big{width:190px;margin:auto}.disc.big span{font-size:34px}
+.text{background:var(--card);border-radius:18px;padding:18px clamp(16px,4vw,28px);font-size:18px;line-height:2.15;font-weight:500}
+.text p{margin:0 0 .7em}.text p:last-child{margin:0}
+.gap{min-height:34px;min-width:92px;padding:1px 10px;margin:0 2px;border-radius:9px;line-height:1.5;background:var(--bg);border:2px solid transparent;border-bottom-color:var(--main);scroll-margin:20px 0 300px;text-align:center}
+.gap small{font-size:13px;color:var(--soft);margin-right:5px}
+.gap.on{border-color:var(--main);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--main) 28%,transparent)}
+.gap.yes,.gap.no{background:var(--card)}.gap.yes{border-color:var(--ok);color:var(--ok)}.gap.no{border-color:var(--bad);color:var(--bad)}
+.gap s{font-weight:500;margin-right:6px}
+#bank{position:sticky;bottom:0;background:var(--bg);padding:12px 0 14px;margin-top:10px;border-top:2px solid var(--line)}
+.words{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.words button{border-radius:12px;padding:4px 8px;min-height:46px;line-height:1.2;font-size:16px}
+.words em{font-style:normal;color:var(--soft);font-size:13px;margin-right:4px}
+.words small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.words .used{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft);text-decoration:line-through}
+@media(max-width:620px){.words{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.words button{min-height:44px}.words small{display:inline;margin-left:4px}.gap{scroll-margin-bottom:350px}.disc{width:92px}}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1 1 0;padding-inline:8px;white-space:nowrap}
+.center{text-align:center}
+.score{background:var(--card);border-radius:20px;padding:22px 18px;text-align:center;margin-bottom:12px}
+.msg{font-weight:900;font-size:20px;margin:12px 0 0}.zh{margin:4px 0;color:var(--soft)}
+h3{font-size:20px;font-weight:900;margin:28px 0 6px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:12px 0;border-top:1px solid var(--line)}
+.list b{font-weight:800;font-size:18px}.list p{margin:3px 0 0}.list .r{color:var(--bad);font-weight:700}.list .g{color:var(--ok);font-weight:700}
+label{display:block;font-weight:700;margin:22px 0 6px}
+input{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:8px 14px;font-weight:700}
+footer{border-top:2px solid var(--line);padding-block:14px 40px;color:var(--soft);font-size:14px}footer p{margin:0}
+</style>
+<main class="wrap" id="stage"></main>
+<footer class="wrap"><p>短文與題目皆為自編，題型比照學測文意選填：一篇 10 格，每個字限用一次。作答紀錄只存在這台裝置的瀏覽器裡。</p></footer>
+<script>
+{
+// 新增一回：照同樣格式加一組。短文用 {字} 標空格；w 依空格順序寫「單字|詞性|中文|解析」。
+const D=[
+{t:'Bubble Tea',z:'珍珠奶茶',p:[
+"Few drinks are as closely {associated} with Taiwan as bubble tea. Sweet, milky, and filled with chewy tapioca balls, it was {invented} in the 1980s and soon became a favorite among students. Exactly who made the first cup, however, remains {unclear}. Two tea shops, one in Taichung and the other in Tainan, both claimed the {credit}, and their argument even ended up in court. After years of legal {conflict}, the judges decided that there was no need to name a winner, since anyone was free to make the drink.",
+"What is certain is that bubble tea has traveled far {beyond} its birthplace. Shops can now be found in cities across Asia, Europe, and North America, where customers are often {willing} to wait in long lines. Part of its appeal lies in the wide {variety} of choices: drinkers can {adjust} the amount of sugar and ice, or replace the tapioca balls with pudding or jelly. Doctors, on the other hand, warn that a large cup may {contain} more sugar than a person should have in a whole day. For this reason, many fans now order their favorite drink with less sugar, or save it for a special treat."],
+w:`associated|過去分詞|有關聯的|固定搭配 be associated with「與…有關聯」，空格後的 with 是線索。
+invented|過去分詞|發明|was ＋ p.p. 被動，後面接年代 in the 1980s，指飲料「被發明」。
+unclear|形容詞|不清楚的|remain 後接形容詞；Exactly who... 加上 however，表示「是誰做的」還沒有定論。
+credit|名詞|功勞|claim the credit「聲稱是自己的功勞」；兩家店都說是自己先做的。
+conflict|名詞|衝突|legal 後接名詞；前一句提到鬧上法院，所以是多年的「法律衝突」。
+beyond|介系詞|超出|far beyond＋地點「遠遠超出」；後面說亞洲、歐洲、北美都有。
+willing|形容詞|願意的|be willing to V「願意…」，顧客願意排長隊。
+variety|名詞|多樣性|a/the wide variety of「各式各樣的」，冒號後列出各種選擇。
+adjust|原形動詞|調整|can ＋ 原形；受詞是 the amount of sugar and ice，調整甜度冰塊。
+contain|原形動詞|含有|may ＋ 原形；主詞是一大杯飲料，受詞是糖分，「含有」。`},
+{t:'The Dance of the Honeybee',z:'蜜蜂的舞蹈',p:[
+"When a honeybee discovers a field full of flowers, she does not keep the good news to herself. {Instead}, she flies home and performs a special dance for the other bees. This behavior puzzled people for centuries {until} the Austrian scientist Karl von Frisch worked out its meaning. His {discovery} later helped him win a Nobel Prize.",
+"The best-known form is called the waggle dance. The bee runs in a straight line while {shaking} her body from side to side, then circles back and repeats the movement. Every detail carries {information}. The angle of the line shows the {direction} of the food compared with the position of the sun, and the length of the run tells how {distant} it is. In other words, the longer she dances in a straight line, the farther her sisters will have to fly. The other bees gather around in the dark hive and {follow} her closely, touching her with their antennae in order to “read” the message.",
+"The dance is {remarkably} accurate. After watching it, bees can reach flowers several kilometers away that they have never {visited}. Such teamwork saves the whole colony precious time and energy."],
+w:`instead|副詞|反而、取而代之|前句 does not...，後句說她實際做的事，用 Instead 連接；句首後有逗號，要選副詞。
+until|連接詞|直到|空格前後都是完整子句，要連接詞：困惑了好幾世紀，「直到」科學家解開。
+discovery|名詞|發現|His ＋ 名詞；指前一句「解開舞蹈的意義」這項發現，讓他得到諾貝爾獎。
+shaking|現在分詞|搖動|while ＋ V-ing；受詞 her body，from side to side 左右搖動。
+information|名詞|資訊|carry information「帶有資訊」；後面接著說明角度、長度各代表什麼。
+direction|名詞|方向|the direction of the food；線索是 angle（角度）和 the position of the sun。
+distant|形容詞|遠的|how ＋ 形容詞 ＋ it is；下一句 the farther... 是換句話說。
+follow|原形動詞|跟隨|and 連接 gather 和空格，都是複數現在式動詞；緊緊跟著她。
+remarkably|副詞|非常、驚人地|修飾形容詞 accurate，要選副詞。
+visited|過去分詞|造訪|have never ＋ p.p.；that 指 flowers，蜜蜂「從沒去過」的花。`},
+{t:'Repair Cafés',z:'修理咖啡館',p:[
+"What do you do when your toaster stops working? For most people, the answer is simple: throw it away and buy a new one. In 2009, a Dutch woman named Martine Postma decided to {challenge} this habit. She opened the first Repair Café in Amsterdam, a place where neighbors could bring {broken} items and have them fixed for free.",
+"Visitors do not just drop off their things and leave. They sit down {beside} a volunteer, who shows them how to find the problem and solve it. {While} waiting for their turn, they can chat over coffee and cake. As a result, people not only save money but also {gain} useful skills and new friends. The volunteers benefit as well. Many of them are {retired} engineers or tailors who are glad to pass on their {knowledge} to the younger generation.",
+"Since then, the movement has {spread} to many countries, and there are now thousands of Repair Cafés around the world. Not every object can be saved, of {course}, but each successful repair means one less piece of {garbage} in the landfill. More importantly, the cafés remind people that old things still have value and that throwing something away should be the last choice, not the first."],
+w:`challenge|原形動詞|挑戰、質疑|decide to ＋ 原形；前面說大家習慣丟掉買新的，她決定「挑戰」這個習慣。
+broken|形容詞|壞掉的|修飾 items；後面 have them fixed（拿去修好）是線索。
+beside|介系詞|在…旁邊|sit down beside ＋ 人，坐在志工旁邊。
+while|連接詞|當…時|While ＋ V-ing，分詞構句保留連接詞：等待的時候。
+gain|原形動詞|獲得|not only save... but also ＿＿，對等結構，動詞形式要和 save 一致。
+retired|形容詞|退休的|修飾 engineers or tailors；有時間把技術傳給年輕一代。
+knowledge|名詞|知識|pass on their knowledge to「把知識傳給…」。
+spread|過去分詞|擴散|has ＋ p.p.；spread to many countries。spread 三態同形。
+course|名詞|（of course）當然|固定片語 of course，插入語前後有逗號。
+garbage|名詞|垃圾|a piece of ＋ 不可數名詞；線索是 landfill（掩埋場）。`},
+{t:'Why Teenagers Sleep Late',z:'青少年為什麼晚睡',p:[
+"Parents often complain that teenagers are lazy because they stay up late and can hardly get out of bed in the morning. Scientists, however, say that biology is partly to {blame}. During the teenage years, the brain begins to {release} melatonin, the hormone that makes us sleepy, later at night than it does in childhood. Consequently, many teenagers do not feel {tired} until around eleven o'clock or even later.",
+"The problem is that schools usually start early, {regardless} of students' body clocks. Experts recommend eight to ten hours of sleep for teenagers, but {few} actually get that much on school nights. The {lack} of sleep can have serious effects. Students who sleep too little find it hard to {concentrate} in class, and they are more {likely} to feel anxious or get sick.",
+"To deal with the problem, some schools have {delayed} their first class, and many of them report that students are sleeping longer. Teenagers can also help themselves by putting away their phones an hour before bed, since the bright light from the screen may {prevent} the brain from getting ready for sleep."],
+w:`blame|原形動詞|責怪|固定用法 be to blame「該負責、是原因」。
+release|原形動詞|釋放|begin to ＋ 原形；受詞是荷爾蒙 melatonin，大腦「釋放」褪黑激素。
+tired|形容詞|疲倦的|feel ＋ 形容詞；前句 makes us sleepy 是線索。
+regardless|副詞|不顧|固定片語 regardless of「不管、不顧」，看到 of 就要想到。
+few|代名詞|很少人|but 表轉折，主詞位置、動詞 get 用複數：很少有青少年真的睡到那麼多。
+lack|名詞|缺乏|the lack of sleep「睡眠不足」，後句 sleep too little 是換句話說。
+concentrate|原形動詞|專心|find it hard to ＋ 原形；in class 是線索，睡太少上課難專心。
+likely|形容詞|可能的|be more likely to V「更有可能…」。
+delayed|過去分詞|延後|have ＋ p.p.；受詞 first class，把第一堂課「延後」來解決太早上課的問題。
+prevent|原形動詞|阻止|prevent A from V-ing「阻止 A 做…」，後面的 from getting 是線索。`},
+{t:'Louis Braille',z:'點字之父',p:[
+"Louis Braille was born in a small French town in 1809. At the age of three, he injured one of his eyes while playing with a sharp {tool} in his father's workshop. The wound became infected, and he eventually lost his {sight} completely. {Despite} this misfortune, he did well in his studies and was sent to a special school for the blind in Paris.",
+"The books at the school were printed with large {raised} letters that students had to trace with their fingers. Reading this way was {painfully} slow, and the books were heavy and costly. Then Louis learned about a code of dots that a French army officer had {designed} so that messages could be read in the dark. The code was clever but too {complicated} for ordinary use. Louis spent years trying to {simplify} it, and by the time he was fifteen, he had created a system based on only six dots.",
+"Sadly, his system was not widely {accepted} during his lifetime. Only after his death did it become the {official} system for the blind in France. Today, braille appears on elevator buttons, medicine boxes, and banknotes, allowing millions of people to read the world with their fingertips."],
+w:`tool|名詞|工具|sharp ＋ 名詞；地點是父親的工作坊，玩尖銳的「工具」受傷。
+sight|名詞|視力|lose one's sight「失明」；前面眼睛受傷、後面盲人學校都是線索。
+despite|介系詞|儘管|後面只有名詞 this misfortune，不是子句，所以用介系詞 Despite。
+raised|形容詞|凸起的|修飾 letters；用手指描著讀，所以字母是「凸起的」。
+painfully|副詞|極為、痛苦地|修飾形容詞 slow，要選副詞。
+designed|過去分詞|設計|had ＋ p.p.；受詞是前面的 a code of dots，軍官「設計」的密碼。
+complicated|形容詞|複雜的|too ＋ 形容詞；下一句 Louis 想把它簡化，可見原本太複雜。
+simplify|原形動詞|簡化|try to ＋ 原形；與 complicated 相反，最後只用六個點。
+accepted|過去分詞|接受|was not widely ＋ p.p.；後句說死後才成為正式系統，表示生前沒被「接受」。
+official|形容詞|官方的、正式的|the ＿＿ system，修飾名詞；在法國成為「官方」點字系統。`},
+{t:'The Golden Art of Kintsugi',z:'金繼：修補的藝術',p:[
+"In most homes, a broken bowl ends up in the trash. In Japan, however, it may be given a second life {through} kintsugi, the art of repairing pottery with lacquer and gold powder. Rather than trying to {hide} the cracks, the artist makes them stand out as shining golden lines.",
+"According to a popular {legend}, the craft began in the 15th century, when a military ruler sent a damaged tea bowl to China to be fixed. It came back held together with {ugly} metal staples. Disappointed with the result, he asked Japanese craftsmen to find a more {attractive} solution. {Whether} the story is true or not, kintsugi has been admired for hundreds of years.",
+"The process requires great {patience}. The lacquer dries slowly, so a single piece may take weeks or even months to {complete}. Yet the finished work is often considered more beautiful than the original, and since every bowl breaks in its own way, no two pieces are ever {alike}.",
+"Today, kintsugi has also become a symbol of {recovery}. It reminds us that failures and wounds are part of our history, not something to be ashamed of. Like a mended bowl, a person who has been through hard times may come out stronger than before."],
+w:`through|介系詞|透過|後接名詞 kintsugi，表示方法：「透過」金繼得到第二次生命。
+hide|原形動詞|隱藏|Rather than 表對比，後面說讓裂痕 stand out（顯眼），相反就是「隱藏」。
+legend|名詞|傳說|According to a popular ＿＿；後面 Whether the story is true 指的就是它。
+ugly|形容詞|醜的|修飾 metal staples；下一句 Disappointed 表示成果不好看。
+attractive|形容詞|吸引人的、好看的|a more ＋ 多音節形容詞；要找比醜釘子「更好看」的做法。
+whether|連接詞|無論是否|Whether... or not「不論是否…」，or not 是線索。
+patience|名詞|耐心|great ＋ 名詞；後句說要好幾週甚至好幾個月。
+complete|原形動詞|完成|take ＋ 時間 ＋ to V「花…時間完成」。
+alike|形容詞|相像的|no two... are alike「沒有兩個是一樣的」；alike 只放在 be 動詞後。
+recovery|名詞|復原|a symbol of ＋ 名詞；後面談到經歷傷痛後變得更堅強。`},
+{t:'A Safe for Seeds',z:'世界種子庫',p:[
+"Deep inside a mountain on a cold Norwegian island lies one of the most important buildings on Earth. It holds no gold or jewels. What it protects is something far more {valuable}: seeds. The Svalbard Global Seed Vault, which opened in 2008, {stores} more than one million seed samples from almost every country in the world.",
+"The vault works like a safe at a bank. Each box still {belongs} to the country or organization that sent it, and no one else may open it without {permission}. The location was chosen with care. The island is {remote} and peaceful, and the frozen ground helps keep the seeds cold {even} if the power fails. At a {temperature} of minus 18 degrees Celsius, many kinds of seeds can stay alive for decades, and some for much longer.",
+"Why go to so much trouble? Crops are constantly {threatened} by war, disease, and climate change, and once a plant variety disappears, it is gone {forever}. The importance of the vault became clear in 2015, when scientists who had lost access to their seed bank in war-torn Syria asked for some of their seeds back. They planted them in other countries, {collected} new seeds from the plants, and later sent fresh samples back to the vault."],
+w:`valuable|形容詞|珍貴的|far more ＋ 形容詞，與前句 gold or jewels 比較：比黃金珠寶更「珍貴」。
+stores|單數動詞|儲存|主詞 The Seed Vault 是單數，which 子句是插入的；缺主要動詞。
+belongs|單數動詞|屬於|belong to「屬於」，主詞 Each box 用單數動詞。
+permission|名詞|許可|without ＋ 名詞；沒有「許可」不能打開。
+remote|形容詞|偏遠的|and 連接 peaceful，同為形容詞；描述島嶼的位置。
+even|副詞|即使|even if「即使」；停電時凍土仍能保持低溫。
+temperature|名詞|溫度|at a temperature of ＋ 度數，minus 18 degrees 是線索。
+threatened|過去分詞|威脅|are constantly ＋ p.p. ＋ by：被戰爭、疾病、氣候變遷「威脅」。
+forever|副詞|永遠|be gone forever「永遠消失」，放在句尾修飾。
+collected|過去式|收集|planted, ＿＿, and sent 三個過去式動詞並列；受詞 new seeds。`},
+{t:'The Musical Garbage Truck',z:'會唱歌的垃圾車',p:[
+"In many countries, people leave their trash by the road and forget about it. In Taiwan, things work {differently}. When classical music fills the streets in the evening, residents {rush} out of their homes with bags in hand. The music does not come from an ice cream truck, as foreign visitors often {assume}, but from a garbage truck. The two most {common} tunes are Beethoven's “Für Elise” and “A Maiden's Prayer,” a piece by a Polish composer.",
+"This system was part of the {solution} to a serious problem. Decades ago, piles of garbage were a familiar {sight} on street corners, and they attracted rats and insects. To clean up the cities, the government asked people to hand their garbage {directly} to the collectors {rather} than leave it on the ground. Residents must also {separate} recyclables and food waste from ordinary trash.",
+"The results have been impressive, and Taiwan is now often listed {among} the world's leaders in recycling. The daily wait has also brought an unexpected benefit: it gives neighbors a chance to stop, chat, and catch up on each other's lives."],
+w:`differently|副詞|不同地|修飾動詞 work；前句 In many countries 和 In Taiwan 形成對比。
+rush|複數動詞|衝|主詞 residents 複數現在式；rush out of「衝出」家門追垃圾車。
+assume|複數動詞|以為|as ＋ 人 ＋ often assume「如同遊客常以為的」；not A but B 說明實際上不是冰淇淋車。
+common|形容詞|常見的|the two most ＋ 形容詞 ＋ tunes，最「常見」的兩首曲子。
+solution|名詞|解決方法|solution to ＋ 問題，介系詞固定用 to。
+sight|名詞|景象|a familiar sight「常見的景象」，街角常看到垃圾堆。
+directly|副詞|直接地|hand A directly to B「直接交給」清潔隊員，不落地。
+rather|副詞|（rather than）而不是|rather than「而不是」，後面的 than 是線索。
+separate|原形動詞|分開|must ＋ 原形；separate A from B「把 A 和 B 分開」。
+among|介系詞|在…之中|listed among ＋ 複數名詞，名列世界回收領先者「之中」。`},
+{t:'The Man Who Invented Instant Noodles',z:'泡麵的誕生',v:1,p:[
+"After World War II, food was scarce in Japan, and people often stood in long lines on cold nights just to buy a bowl of hot noodles. The sight gave Momofuku Ando an idea: what if noodles could be cooked at home in minutes with nothing but hot water? To turn this {concept} into reality, he built a small shed behind his house and worked there day and night. His early attempts failed. The noodles either fell apart or became too {sticky} to eat. {Inspiration} finally struck when he watched his wife frying food in the kitchen. Hot oil, he realized, could dry the noodles quickly and leave tiny holes that would later let water back in.",
+"In 1958, Ando {introduced} the world's first instant noodles. They cost more than the fresh noodles sold in shops, yet they soon became {popular} with busy families. Years later, on a trip to the United States, he noticed people breaking his noodles into paper cups and eating them with forks. This {observation} led to the birth of Cup Noodles in 1971, in which a single {container} serves as the package, the cooking pot, and the bowl.",
+"{Despite} concerns about the large amount of salt they contain, instant noodles have become a {worldwide} success. Their yearly {consumption} has now passed 100 billion servings, which means that hundreds of millions of bowls are eaten every single day."],
+w:`concept|名詞|概念|turn A into reality「把…化為現實」；this 指前一句 an idea，是換句話說。（第 2 週單字）
+sticky|形容詞|黏的|too ＋ 形容詞 ＋ to V「太…而不能」；描述失敗的麵條。（第 10 週單字）
+inspiration|名詞|靈感|Inspiration struck「靈感湧現」，缺主詞用名詞；看太太油炸食物得到靈感。（第 6 週單字）
+introduced|過去式|推出、引進|缺主要動詞，In 1958 用過去式；「推出」世界第一款泡麵。（第 6 週單字）
+popular|形容詞|受歡迎的|become popular with ＋ 人「受…歡迎」；yet 表示雖然貴卻受歡迎。（第 8 週單字）
+observation|名詞|觀察|This ＋ 名詞，指前句他 noticed（注意到）的事。（第 7 週單字）
+container|名詞|容器|a single ＋ 單數名詞；既是包裝、鍋子也是碗，所以是「容器」。（第 3 週單字）
+despite|介系詞|儘管|後面只有名詞片語 concerns about...，用介系詞；前後語意相反。（第 3 週單字）
+worldwide|形容詞|全球的|a ＿＿ success，修飾名詞；後句用全球食用量說明。（第 11 週單字）
+consumption|名詞|消耗、食用量|Their yearly ＋ 名詞；100 billion servings 是每年吃掉的量。（第 3 週單字）`},
+{t:'Bridges That Grow',z:'會長大的橋',v:1,p:[
+"The hills of Meghalaya in northeastern India form one of the wettest {regions} on Earth. During the rainy season, rivers rise quickly and can wash away ordinary wooden bridges, which also rot easily in the high {humidity}. To solve the problem, the villagers turned to an unusual building {material}: the roots of living rubber trees.",
+"Making such a bridge is a {gradual} process. The villagers guide the young roots across the river along bamboo poles and wait for them to {reach} the other side, where they grow into the soil. It may take fifteen years or more before the bridge is safe to use. Once it is finished, however, it can {support} dozens of people at a time. While most man-made bridges grow weaker with age, a root bridge becomes stronger as long as the tree stays healthy.",
+"In recent years, the bridges have {attracted} tourists from all over the world. The visitors bring money to the villages, but too many footsteps may {damage} the roots. Some villages are therefore trying to {preserve} their bridges by limiting the number of people who can walk on them at once. To the villagers, a root bridge is more than a way to cross a river. It is a gift from their {ancestors}, who planted the trees knowing that their grandchildren would be the ones to enjoy them."],
+w:`regions|名詞|地區|one of the 最高級 ＋ 複數名詞；世界上最潮濕的「地區」之一。（第 9 週單字）
+humidity|名詞|濕度|the high ＋ 名詞；wettest、rainy 和木頭腐爛都是線索。（第 5 週單字）
+material|名詞|材料|building material「建築材料」，冒號後說明是樹根。（第 7 週單字）
+gradual|形容詞|逐漸的|a ＿＿ process，修飾名詞；後面說要十五年以上。（第 5 週單字）
+reach|原形動詞|到達|wait for A to ＋ 原形；樹根長到對岸。（第 9 週單字）
+support|原形動詞|支撐|can ＋ 原形；受詞 dozens of people，橋能「支撐」幾十個人。（第 10 週單字）
+attracted|過去分詞|吸引|have ＋ p.p.；受詞 tourists「吸引」遊客。（第 1 週單字）
+damage|原形動詞|損害|may ＋ 原形；but 表轉折，太多人踩會「損害」樹根。（第 3 週單字）
+preserve|原形動詞|保存|try to ＋ 原形；by limiting... 限制人數是為了「保存」橋。（第 8 週單字）
+ancestors|名詞|祖先|who 指人，和後面 grandchildren 相對，是種樹的「祖先」。（第 1 週單字）`},
+{t:'The Lunch Box Men of Mumbai',z:'孟買的便當快遞',v:1,p:[
+"Every weekday morning in Mumbai, India, men in white caps hurry through crowded streets with piles of metal lunch boxes. They are called dabbawalas, and their service has existed for more than a {century}. Their job is to pick up home-cooked meals from people's kitchens and {deliver} them to offices across the city by lunchtime. At its busiest, the service handled {roughly} 200,000 lunches a day.",
+"What makes the dabbawalas famous is how seldom they make mistakes. Each box passes through several hands and is {transported} by bicycle, train, and cart, yet very few are ever lost. The secret is a simple code. The colors, numbers, and letters painted on each lid {identify} the train station, the building, and even the floor where the customer works. Because some of the men had little schooling, the code was {designed} to be easy to read. Timing is just as {critical} as accuracy. Trains stop for less than a minute at many stations, so if one worker is late, the whole day's {schedule} may fall apart.",
+"Today, the dabbawalas face strong {competition} from food delivery apps, and more people are working from home. Some of them have responded by taking orders online. Still, many customers remain loyal, for they believe that no restaurant can {replace} the taste of a meal cooked at home."],
+w:`century|名詞|世紀|more than a ＋ 單數名詞；has existed for 後接一段時間。（第 2 週單字）
+deliver|原形動詞|遞送|pick up... and ＿＿，to 後兩個原形並列；deliver A to ＋ 地點。（第 3 週單字）
+roughly|副詞|大約|放在數字 200,000 前面，用副詞「大約」。（第 9 週單字）
+transported|過去分詞|運輸|is ＋ p.p. ＋ by 交通工具；便當「被運送」。（第 11 週單字）
+identify|複數動詞|標示、辨認|主詞是 colors, numbers, and letters，缺主要動詞；標示出車站、大樓和樓層。（第 6 週單字）
+designed|過去分詞|設計|be designed to V「設計成…」，讓人容易看懂。（第 3 週單字）
+critical|形容詞|關鍵的|as ＋ 形容詞 ＋ as；時間和準確度一樣「關鍵」。（第 3 週單字）
+schedule|名詞|時間表|the whole day's ＋ 名詞；一人遲到，整天的「時程」就亂了。（第 10 週單字）
+competition|名詞|競爭|face competition from「面臨來自…的競爭」，對手是外送平台。（第 2 週單字）
+replace|原形動詞|取代|can ＋ 原形；no restaurant can replace「沒有餐廳能取代」家常味。（第 9 週單字）`},
+{t:'Desire Paths',z:'走出來的路',v:2,p:[
+"Look closely at almost any park or college campus, and you will probably find them: narrow dirt tracks cutting across the grass, often just a few steps away from a perfectly good sidewalk. Nobody planned them, and no map shows them. City planners call them “desire paths,” and each one is a quiet {protest} against the route that someone else has chosen for us.",
+"A desire path is never the work of a single person. When one walker takes a shortcut, the grass recovers by the next day. But when dozens of others follow in the same footsteps, green blades gradually {give way} to bare earth. The track then becomes more {inviting}, and even those who would normally stay on the sidewalk begin to use it. In a sense, the crowd has voted with its feet.",
+"For years, the usual {response} was to fight back. Managers put up fences, planted bushes, or placed signs telling people to keep off the grass. Such measures, however, often proved {fruitless}, as walkers simply made a new track around the barrier. Some designers have therefore learned to see these paths not as a {nuisance} but as free advice. Certain universities are said to have waited for months after opening new buildings, just to see where students would walk. Only then did workers arrive and {lay down} pavement along the tracks. The result was a network of sidewalks that people were actually {eager} to use, because it had grown out of their own habits.",
+"The idea now reaches far beyond parks. Software companies, for example, study the unexpected ways in which customers use their products and then {build on} those habits instead of trying to correct them. After all, when thousands of people ignore the official way of doing something, the fault may not {lie with} the people. It may be the official way that needs to change."],
+w:`protest|名詞|抗議|protest against「對…的抗議」，比喻用法：大家用腳表示不認同別人規劃的路線。response、nuisance 後面都不接 against。
+give way|片語動詞|讓位、被取代|A give way to B「A 被 B 取代」：草地漸漸變成光禿禿的泥土。
+inviting|形容詞|誘人的|more ＋ 形容詞，形容小徑；後句連守規矩的人也開始走，所以是更「吸引人」。eager 只能形容人。
+response|名詞|回應|the usual ＿＿ was to fight back，管理者一貫的「反應」是反擊，後面列出圍籬、告示牌等做法。
+fruitless|形容詞|徒勞無功的|prove ＋ 形容詞；however 表轉折，as 說明原因：大家繞過去又走出新的路，所以「沒有用」。
+nuisance|名詞|討厭的事物|not as A but as B，A 與 free advice（免費的建議）相反，要選負面的名詞。
+lay down|片語動詞|鋪設|倒裝句 did workers arrive and ＋ 原形；受詞是 pavement，「鋪」人行道。
+eager|形容詞|渴望的、樂意的|人 ＋ be eager to V；因為是照自己的習慣鋪的，所以很「樂意」走。inviting 不能形容使用者的意願。
+build on|片語動詞|以…為基礎發展|和 study 並列的原形動詞；instead of trying to correct them 是對比：不糾正，而是「順著發展」。
+lie with|片語動詞|（責任）在於|the fault lies with ＋ 人「錯在某人」；後句說該改的是官方的做法。`},
+{t:'A Feast on the Ocean Floor',z:'鯨落：深海的盛宴',v:2,p:[
+"When a whale dies in the open ocean, its story is far from over. The huge body may drift down for thousands of meters before it finally comes to rest on the seafloor. At that depth, there is no sunlight, no plant can grow, and food is painfully {scarce}. For the creatures living there, a dead whale is a feast falling from the sky. Scientists call it a “whale fall,” and a single one can {sustain} an entire community of animals for decades.",
+"The feast takes place in stages. Sharks, crabs, and eel-like hagfish are usually the first to {show up}, and they strip the body of its soft flesh within months or a few years. Once the meat is gone, smaller animals such as worms and snails move in to live on whatever is left in the bones and the surrounding mud. In the final and longest stage, bacteria {break down} the fat stored inside the bones. This process produces chemicals that serve as a source of {energy} for clams, mussels, and other animals that have never seen the light of day.",
+"For most of human history, this hidden world remained {unknown} to science. Then, in 1987, researchers in a small submarine came across a whale skeleton off the coast of California, and they did so purely by {accident}. Many new species have since been found on whale bones, including a worm that has neither a mouth nor a stomach. Some scientists even suspect that whale falls act as {bridges}, allowing deep-sea animals to spread from one {isolated} habitat to another across the empty seafloor.",
+"These findings also cast human history in a new light. By killing so many whales over the centuries, hunters not only emptied the surface of the ocean but may also have {deprived} unseen communities far below of their food. In nature, it seems, an ending is rarely just an ending. It is often the beginning of something else."],
+w:`scarce|形容詞|稀少的|food is ＿＿；沒有陽光、沒有植物，所以食物「稀少」。後面把鯨魚比喻成從天而降的盛宴也是線索。
+sustain|原形動詞|維持、養活|can ＋ 原形，受詞 an entire community，for decades「養活」整個生態群好幾十年。break down 語意相反。
+show up|片語動詞|出現|the first to ＋ 原形「最先…的」；後面沒有受詞，要選不及物的 show up。
+break down|片語動詞|分解|主詞 bacteria，受詞 the fat；後句 This process produces chemicals，細菌「分解」脂肪產生化學物質。
+energy|名詞|能量|a source of ＋ 名詞「…的來源」；這些動物照不到陽光，改從化學物質取得「能量」。
+unknown|形容詞|未知的|remain ＋ 形容詞 ＋ to science；hidden world 和後句 1987 年才發現是線索。
+accident|名詞|意外|by accident「意外地、碰巧」；came across（偶然遇見）是換句話說。
+bridges|名詞|橋梁|比喻用法：act as bridges，讓動物能從一個棲地擴散到另一個，像「橋梁」一樣連接。
+isolated|形容詞|孤立的|修飾 habitat；across the empty seafloor 說明棲地之間什麼都沒有，彼此「隔絕」。
+deprived|過去分詞|剝奪|may have ＋ p.p.；deprive A of B「剝奪 A 的 B」，句尾的 of their food 離得很遠，要找出來。`},
+{t:'When Nostalgia Was a Disease',z:'懷舊曾經是一種病',v:2,p:[
+"Nostalgia, the bittersweet feeling that comes over us when an old song plays on the radio, seems harmless enough. Yet for much of its history, it was {regarded} as a serious disease. The word was {coined} in 1688 by a Swiss medical student named Johannes Hofer, who joined together the Greek words for “homecoming” and “pain.” He used it to describe the condition of people living far from home, including Swiss soldiers serving abroad. Overcome by {longing} for their native land, they wept, lost their appetite, and in some cases were believed to have died.",
+"Doctors of the time {came up with} all sorts of explanations. One theory held that the constant ringing of cowbells in the Alps had damaged the soldiers' brains. It is also said that the men were {forbidden} to sing certain songs from their villages, for fear that the music would {set off} another wave of homesickness in the army.",
+"As medicine advanced, the belief that nostalgia was a disease of the body slowly {died out}. Today, psychologists paint a far more {favorable} picture. Studies suggest that looking back on happy moments can lift our mood, strengthen our sense of belonging, and make the future seem less {threatening}. In fact, people tend to become nostalgic precisely when they are lonely or facing a major change, as if the mind were reaching for an old blanket on a cold night.",
+"Still, nostalgia has its {pitfalls}. Memory is a skilled editor: it cuts out the dull and painful scenes and keeps only the golden ones. If we measure the messy present against this beautiful film of the past, the present will lose every time. The past, then, may be a lovely place to visit, but it is not a place to live. The trick is to bring something warm back with us and carry on."],
+w:`regarded|過去分詞|視為|be regarded as「被視為」，後面的 as 是線索；Yet 表示和 harmless 相反。
+coined|過去分詞|創造（新詞）|coin a word「創造新詞」；後面說明他把兩個希臘字合在一起。coin 當動詞不是「硬幣」。
+longing|名詞|渴望、思念|by ＋ 名詞，longing for「對…的思念」；看起來像 V-ing，其實是名詞。
+came up with|片語動詞|想出|缺過去式動詞，受詞是 explanations；醫生「想出」各種解釋，下一句舉例。
+forbidden|過去分詞|禁止|be forbidden to V「被禁止做…」；for fear that（唯恐）說明禁止的原因。
+set off|片語動詞|引發|would ＋ 原形；受詞 another wave of homesickness，音樂會「引發」新一波思鄉。
+died out|片語動詞|逐漸消失|主詞是 the belief，後面沒有受詞，要選不及物的過去式；醫學進步後這種想法「消失」。came up with 後面一定要有受詞。
+favorable|形容詞|正面的、有利的|paint a ＿＿ picture 比喻「描述成…的樣子」；後面列的都是好處，所以是「正面的」。
+threatening|形容詞|令人害怕的|seem less ＋ 形容詞；和前兩項好處並列，未來變得比較「不可怕」。如果選 favorable，意思就變成壞處。
+pitfalls|名詞|陷阱、隱患|Still 表轉折，has its ＋ 名詞；後面說記憶會美化過去，是懷舊的「隱患」。`}
+];
+D.forEach(d=>{d.w=d.w.trim().split('\n').map(l=>{const[w,pos,zh,ex]=l.split('|');return{w,pos,zh,ex}});d.bank=d.w.map((_,i)=>i).sort((a,b)=>d.w[a].w<d.w[b].w?-1:1)});
+const KEY='nfn-gsat-cloze-v1',$=i=>document.getElementById(i),stage=$('stage'),L='ABCDEFGHIJ',LV=['基礎','基礎・高頻單字','學測難度'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>({a:Array(10).fill(null),done:false,t0:0,t1:0});
+// wrong 內存「回-格」
+let P={unit:0,mode:'do',name:'',wrong:[],best:{},run:{},pos:false},sel=0;
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+if(!D[P.unit])P.unit=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const run=()=>P.run[P.unit]??=blank();
+const letter=(d,i)=>L[d.bank.indexOf(i)];
+const score=r=>r.a.filter((x,i)=>x===i).length;
+const today=()=>{const d=new Date();return`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`};
+const time=r=>{const s=Math.round((r.t1-r.t0)/1000);return r.t0&&s>0&&s<7200?`作答時間 ${Math.floor(s/60)} 分 ${s%60} 秒`:''};
+const disc=(txt,p,cls='')=>`<div class="disc ${cls}" style="--p:${p*100}%"><i style="transform:rotate(${p*360}deg)"></i><span>${txt}</span></div>`;
+function text(d,r){let n=0;return d.p.map(p=>'<p lang="en">'+esc(p).replace(/\{([A-Za-z ]+)\}/g,(_,w)=>{
+  const i=n++,cap=/^[A-Z]/.test(w),f=k=>{const x=d.w[k].w;return cap?x[0].toUpperCase()+x.slice(1):x},a=r.a[i];
+  const body=r.done?(a===i?f(i):(a==null?'':`<s>${f(a)}</s>`)+f(i)):(a==null?'&nbsp;':f(a));
+  return`<button class="gap ${r.done?(a===i?'yes':'no'):i===sel?'on':''}" data-g="${i}" aria-label="第 ${i+1} 格${a==null?'，未作答':'，'+d.w[a].w}"><small>${i+1}</small>${body}</button>`})+'</p>').join('')}
+function draw(){
+  const d=D[P.unit],r=run();
+  $('unit').innerHTML=LV.map((n,v)=>`<optgroup label="${n}">${D.map((x,i)=>(x.v||0)!==v?'':`<option value="${i}">第 ${i+1} 回　${x.z}${P.best[i]!=null?`（最佳 ${P.best[i]}/10）`:''}</option>`).join('')}</optgroup>`).join('');$('unit').value=P.unit;
+  $('modes').innerHTML=[['do','作答'],['book','錯字本'+(P.wrong.length?' '+P.wrong.length:'')]].map(([k,n])=>`<button data-m="${k}" aria-pressed="${k===P.mode}">${n}</button>`).join('');
+  if(P.mode==='book'){
+    const l=P.wrong.map(s=>s.split('-').map(Number)).filter(([u,i])=>D[u]?.w[i]);
+    stage.innerHTML=l.length?`<p class="zh">重做那一回並答對，就會從這裡移除。</p><ul class="list">${l.map(([u,i])=>{const w=D[u].w[i];return`<li><b lang="en">${w.w}</b>　${w.pos}　${w.zh}<p class="zh">第 ${u+1} 回第 ${i+1} 格：${w.ex}</p></li>`}).join('')}</ul>`:`<div class="center"><p class="msg">目前沒有錯字</p><p class="zh">交卷後，答錯的字會自動收進這裡。</p></div>`;return}
+  const n=r.a.filter(x=>x!=null).length;
+  const head=`<div class="top">${disc(r.done?score(r)+'/10':n+'/10',(r.done?score(r):n)/10)}<div><h2 lang="en">${d.t}</h2><p><b>${LV[d.v||0]}</b>　${r.done?'點文章裡的空格，可以跳到該格解析。':'先點空格，再點下方的單字。每個字限用一次。'}</p></div></div>`;
+  if(!r.done){
+    stage.innerHTML=head+`<div class="text">${text(d,r)}</div><div id="bank"><div class="words" lang="en">${d.bank.map((i,k)=>`<button data-w="${i}" class="${r.a.includes(i)?'used':''}"><em>${L[k]}</em>${d.w[i].w}${P.pos?`<small lang="zh-Hant">${d.w[i].pos}</small>`:''}</button>`).join('')}</div>
+    <div class="row"><button data-a="pos" aria-pressed="${P.pos}">${P.pos?'隱藏詞性':'提示詞性'}</button><button data-a="clear">清除此格</button><button class="main" data-a="submit">${n<10?`交卷（剩 ${10-n}）`:'交卷'}</button></div></div>`;return}
+  const s=score(r);
+  stage.innerHTML=`<div class="score" id="score" tabindex="-1">${disc(s+'/10',s/10,'big')}<p class="msg">第 ${P.unit+1} 回　${d.z}</p><p class="zh">${LV[d.v||0]}</p><p class="zh"><span id="who">${esc(P.name)}</span> ${today()}</p><p class="zh">${time(r)}</p>${s===10?'<p class="msg" style="color:var(--ok)">全部答對</p>':''}</div>
+  <div class="row">${s<10?'<button class="main" data-a="fix">只重做錯的</button>':''}<button data-a="redo">整回重做</button>${P.unit<D.length-1?`<button data-a="next" ${s===10?'class="main"':''}>下一回</button>`:''}</div>
+  <h3>短文與答案</h3><div class="text">${text(d,r)}</div>
+  <h3>逐格解析</h3><ul class="list">${d.w.map((w,i)=>{const a=r.a[i],ok=a===i;return`<li id="ex${i}" tabindex="-1">${i+1}. <b lang="en">(${letter(d,i)}) ${w.w}</b>　${w.pos}　${w.zh}　<span class="${ok?'g':'r'}">${ok?'答對':a==null?'未作答':'你選 '+d.w[a].w}</span><p>${w.ex}</p></li>`}).join('')}</ul>
+  <label for="name">你的名字（會顯示在成績上）</label><input id="name" maxlength="20" autocomplete="off" value="${esc(P.name)}"><p class="zh">截圖最上面的成績傳給老師，或複製文字。</p><div class="row"><button data-a="copy" id="copy">複製成績</button></div>`}
+const focusGap=()=>{const g=stage.querySelector(`[data-g="${sel}"]`);if(g){g.focus({preventScroll:true});g.scrollIntoView({block:'nearest'})}};
+const first=r=>Math.max(0,r.a.indexOf(null));
+const top0=()=>scrollTo(0,0);
+let armed=false;
+function reset(r){P.run[P.unit]=r;sel=first(r);P.mode='do';armed=false;save();draw();top0()}
+const A={
+  pos(){P.pos=!P.pos;save();draw()},
+  clear(){run().a[sel]=null;save();draw();focusGap()},
+  submit(b){const r=run();if(r.a.includes(null)&&!armed){armed=true;b.textContent='沒寫完，確定交？';return}
+    armed=false;r.done=true;r.t1=Date.now();const u=P.unit;P.best[u]=Math.max(P.best[u]??0,score(r));
+    r.a.forEach((x,i)=>{const k=u+'-'+i;P.wrong=P.wrong.filter(y=>y!==k);if(x!==i)P.wrong.push(k)});
+    save();draw();top0();$('score').focus({preventScroll:true})},
+  fix(){const r=blank();r.a=run().a.map((x,i)=>x===i?i:null);reset(r)},
+  redo(){reset(blank())},
+  next(){P.unit++;sel=first(run());armed=false;save();draw();top0()},
+  copy(b){const d=D[P.unit],r=run(),m=d.w.filter((_,i)=>r.a[i]!==i).map(w=>w.w).join('、');
+    const t=`${P.name?P.name+' ':''}${today()}\n學測文意選填 第 ${P.unit+1} 回 ${d.z}（${LV[d.v||0]}）\n成績 ${score(r)}/10${time(r)?'\n'+time(r):''}${m?'\n錯字：'+m:''}`;
+    Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>b.textContent='已複製',()=>b.textContent='無法複製，請截圖')}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.g!=null){const i=+d.g;if(run().done){$('ex'+i).scrollIntoView({block:'center'});$('ex'+i).focus({preventScroll:true})}else{sel=i;armed=false;draw();focusGap()}}
+  else if(d.w!=null){const r=run(),w=+d.w,o=r.a.indexOf(w);if(!r.t0)r.t0=Date.now();armed=false;
+    if(o>=0)r.a[o]=null;r.a[sel]=w;
+    for(let k=1;k<=10;k++){const j=(sel+k)%10;if(r.a[j]==null){sel=j;break}}
+    save();draw();focusGap()}
+  else if(d.m){P.mode=d.m;save();draw()}
+  else if(d.a)A[d.a](b)});
+document.addEventListener('input',e=>{if(e.target.id==='name'){P.name=e.target.value;$('who').textContent=P.name;save()}});
+$('unit').addEventListener('change',e=>{P.unit=+e.target.value;P.mode='do';sel=first(run());armed=false;save();draw()});
+const boot=d=>{if(d&&d.P){P=d.P;sel=d.sel}else sel=first(run());draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({P,sel}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
